@@ -2,19 +2,19 @@
 
 ## 项目定位
 
-本仓库是 **计算机考研 408 资料站（408）** 的课程网站与教学资料。站点使用 Sphinx + MyST Markdown，不在文档目录中混入应用服务代码。
+本仓库是 **计算机考研 408 资料站（408）** 的静态网站与公开资料库。站点使用 Sphinx + MyST Markdown，不在文档目录中混入应用服务代码。
 
-内容应面向学生、可直接操作，并优先记录长期稳定的课程知识。具体学期才有效的通知应明确写出学期与日期。
+内容面向读者直接查阅和下载，优先收录核实过的历年真题、解析、考纲与专题索引。具体年份或院校才有效的通知应明确写出适用范围与日期。
 
 ## 内容组织
 
-- `source/lectures/`：四科复习提纲与章节梳理；
-- `source/labs/`：选择题、计算题与算法题专项训练；
-- `source/assignments/`：历年真题索引、套卷方法与复盘模板；
-- `source/resources/`：笔记、试卷、解析和速查资料；
+- `source/lectures/`：四科章节提纲与常考专题映射；
+- `source/labs/`：试卷题型分布、算法题速查与历年综合应用题专题索引；
+- `source/assignments/`：历年真题与答案下载、校订记录与套卷计分表；
+- `source/resources/`：考纲转录、书目核对与真题来源说明；
 - `source/_static/imgs/`：页面图片；
 - `source/_static/files/`：可下载附件；
-- `docs/plans/`：课程建设或大型改版计划。
+- `docs/plans/`：站点建设或大型改版计划。
 
 每篇 `source/**/*.md` 页面按以下顺序组织：frontmatter、同名一级标题、`article-info`、正文。frontmatter 至少包含 `title`、`date`、`author` 和 `tags`；展示的作者与日期必须一致。
 

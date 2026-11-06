@@ -15,47 +15,35 @@ tags: [408, 首页, 考研]
 
 ::::{div} hero-408
 
-<span class="hero-kicker">计算机学科专业基础</span>
+<span class="hero-kicker">408 · 计算机学科专业基础综合</span>
 
-## 408 复习资料与历年真题
+## 历年真题、参考答案与考纲资料
 
-本站收录四科章节提纲、练题方法和 2009—2026 年试卷。每年均配有试题册、答案与解析、答题纸，支持分年下载或整套下载，按 A4 纸打印。
+收录 2009—2026 年共 18 套全国统考 408 试卷、配套答案与解析、模拟答题纸（共 54 份 A4 排版 PDF），以及四科考纲目录、章节提纲与历年综合应用题专题索引。
 
 :::{div} hero-actions
-[下载真题](assignments/index){.hero-button .primary} [查看复习提纲](lectures/index){.hero-button}
+[历年真题与答案下载](assignments/index){.hero-button .primary} [综合应用题索引](labs/index){.hero-button} [考纲与资料总览](resources/index){.hero-button}
 :::
 
 :::{div} hero-stats
-<span><strong>4</strong> 门考试科目</span>
-<span><strong>150</strong> 分试卷总分</span>
-<span><strong>180</strong> 分钟答题时间</span>
+<span><strong>18 套</strong> 2009—2026 年真题</span>
+<span><strong>54 份</strong> 试题 · 解析 · 答题纸 PDF</span>
+<span><strong>150 分</strong> 40 道单选 + 7 道综合题</span>
 :::
 ::::
 
-::::{div} featured-paper
+## 站内资料目录
 
-:::{div} featured-copy
-<span class="section-eyebrow">历年真题 · 2009—2026</span>
+| 栏目 | 收录内容 | 入口 |
+| --- | --- | --- |
+| 历年真题与套卷 | 2009—2026 年试题册、参考答案与解析、8 页 A4 答题纸，支持单份 PDF 与整包 ZIP 下载 | {doc}`/assignments/index` |
+| 真题与解析校订记录 | 历年题面符号、选项、分值核对结果，以及选择题与综合题解析勘误 | {doc}`/assignments/paper-review` |
+| 题型分布与综合题索引 | 试卷分值结构、题号分布，以及 2009—2026 年共 126 道综合应用题按科目与考点检索表 | {doc}`/labs/index` |
+| 四科章节提纲 | 数据结构、计算机组成原理、操作系统、计算机网络四科章节要点与常考题型 | {doc}`/lectures/index` |
+| 考试大纲与来源说明 | 2025 年考纲四科全文转录、2027 年大纲书目与范围核对、真题排版与来源记录 | {doc}`/resources/index` |
+| 套卷计分与错题表 | 408 分科题号对照、单卷得分统计与错题记录空表 | {doc}`/assignments/review-template` |
 
-## 历年试卷与答案
-
-试题、答案与解析、答题纸按年份配套，分别成册。计时作答后，核对解析并记录得分、用时和错题。
-
-{doc}`按年份下载 → </assignments/index>`
-
-<span class="quiet-note">18 年资料已按年份配套；题面、分值与解析的具体订正见修订记录。</span>
-:::
-
-:::{div} paper-miniature
-<span class="miniature-label">2022 · 408</span>
-<strong>计算机学科<br>专业基础综合</strong>
-<span class="miniature-rule"></span>
-<span>试题册 · 配套答题纸</span>
-<span class="miniature-meta">180 分钟 / 150 分 / A4</span>
-:::
-::::
-
-## 四科复习提纲
+## 四科分值与考查范围
 
 ::::{grid} 1 2 2 2
 :gutter: 2
@@ -65,9 +53,9 @@ tags: [408, 首页, 考研]
 :link-type: doc
 :class-card: subject-card subject-ds
 
-线性表、树、图、查找和排序。练习算法过程、复杂度分析与代码阅读。
+单选题第 1—11 题（22 分），综合应用题第 41、42 题（23 分）。涵盖线性表、栈与队列、数组与特殊矩阵、树与二叉树、图、查找、排序。
 
-**45 分**
+**45 分 · 约占 30%**
 :::
 
 :::{grid-item-card} 02 · 计算机组成原理
@@ -75,9 +63,9 @@ tags: [408, 首页, 考研]
 :link-type: doc
 :class-card: subject-card subject-co
 
-数据表示、存储系统、指令系统、CPU、总线与 I/O。练习地址划分、指令执行和流水线计算。
+单选题第 12—22 题（22 分），综合应用题第 43、44 题（23 分）。涵盖数据表示与运算、存储系统层次、指令系统、CPU 与流水线、总线与 I/O。
 
-**45 分**
+**45 分 · 约占 30%**
 :::
 
 :::{grid-item-card} 03 · 操作系统
@@ -85,9 +73,9 @@ tags: [408, 首页, 考研]
 :link-type: doc
 :class-card: subject-card subject-os
 
-进程与线程、同步互斥、内存、文件和 I/O。练习信号量、调度、地址转换和页面置换。
+单选题第 23—32 题（20 分），综合应用题第 45、46 题（15 分）。涵盖操作系统基础、进程与线程、同步互斥与死锁、内存管理、文件系统、I/O 与磁盘管理。
 
-**35 分**
+**35 分 · 约占 23.3%**
 :::
 
 :::{grid-item-card} 04 · 计算机网络
@@ -95,45 +83,15 @@ tags: [408, 首页, 考研]
 :link-type: doc
 :class-card: subject-card subject-cn
 
-网络分层、可靠传输、路由与应用层协议。练习子网划分、时延计算和 TCP 窗口变化。
+单选题第 33—40 题（16 分），综合应用题第 47 题（9 分）。涵盖网络体系结构、物理层、数据链路层、网络层、传输层、应用层协议。
 
-**25 分**
+**25 分 · 约占 16.7%**
 :::
 ::::
 
-## 按复习进度使用
-
-::::{grid} 1 2 2 3
-:gutter: 2
-
-:::{grid-item-card} ① 按章复习
-:link: lectures/index
-:link-type: doc
-:class-card: action-card
-
-按章节检查定义、公式和算法。站内 2025 年考纲为转录资料，备考范围需核对报考年份的大纲。
-:::
-
-:::{grid-item-card} ② 按题型练习
-:link: labs/index
-:link-type: doc
-:class-card: action-card
-
-选择题、计算题和算法题分别练习。订正时记下错误步骤和遗漏条件。
-:::
-
-:::{grid-item-card} ③ 限时做套卷
-:link: assignments/index
-:link-type: doc
-:class-card: action-card
-
-选未做过且题目完整的卷子，计时作答。核对答案后记录错题和用时。
-:::
-::::
-
-:::{admonition} 考纲收录情况
+:::{admonition} 考纲与真题说明
 :class: note
-按 {doc}`2025 年考纲转录稿 </resources/exam-syllabus-2025>` 查看四科考查内容；2027 年版本及来源见 {doc}`/resources/syllabus-review-2027`。全部资料见 {doc}`/resources/index`。
+四科考查目标与章节条目全文见 {doc}`2025 年 408 考纲转录稿 </resources/exam-syllabus-2025>`，2027 年大纲书目与条目核对见 {doc}`/resources/syllabus-review-2027`。个别年份综合题题号顺序略有调整（如 2014、2016、2019 年），具体分布见 {doc}`历年综合应用题专题索引 </labs/training-method>`。
 :::
 
 ```{toctree}

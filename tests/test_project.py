@@ -39,6 +39,27 @@ class ProjectScaffoldTests(unittest.TestCase):
             "source/_static/favicon.svg",
         ]:
             self.assertTrue((REPO_ROOT / relative_path).is_file(), relative_path)
+        self.assertNotIn("408 LAB", (REPO_ROOT / "source/_static/logo.svg").read_text(encoding="utf-8"))
+
+    def test_reader_pages_have_consistent_frontmatter_and_no_stale_notices(self) -> None:
+        pages = [
+            path for path in (REPO_ROOT / "source").rglob("*.md")
+            if "_static" not in path.parts
+        ]
+        self.assertGreaterEqual(len(pages), 14)
+        for path in pages:
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(page=str(path.relative_to(REPO_ROOT))):
+                self.assertTrue(text.startswith("---\n"), "Missing YAML frontmatter")
+                frontmatter = text.split("---\n", 2)[1]
+                self.assertIn("title:", frontmatter)
+                self.assertIn("date:", frontmatter)
+                self.assertIn('author: "eze-root"', frontmatter)
+                self.assertIn("tags:", frontmatter)
+                for stale in ("本站未提供配套答案", "本地未找到", "10 分钟课程介绍讲稿"):
+                    self.assertNotIn(stale, text)
+        self.assertFalse((REPO_ROOT / "source/resources/tutoring-plan.md").exists())
+        self.assertTrue((REPO_ROOT / "docs/reviews/archive/2026-10-29-tutoring-plan.md").is_file())
 
 
 if __name__ == "__main__":

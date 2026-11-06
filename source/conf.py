@@ -61,7 +61,7 @@ html_js_files = ["js/paper-library.js"]
 html_logo = "_static/logo.svg"
 html_favicon = "_static/favicon.svg"
 html_meta = {
-    "description": "计算机考研 408 四科复习提纲、练习方法、历年试卷与答题纸下载。",
+    "description": "计算机考研 408 历年真题、参考答案与解析、A4 答题纸、考试大纲与四科专题索引。",
 }
 
 copybutton_prompt_text = r">>> |\.\.\. |\$ |In \[\d*\]: | {2,5}\.\.\.: | {5,8}: "
