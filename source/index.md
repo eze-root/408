@@ -15,7 +15,7 @@ tags: [408, 首页, 考研]
 
 ::::{div} hero-408
 
-<span class="hero-kicker">408 · 计算机学科专业基础综合</span>
+<span class="hero-kicker">408 · 计算机学科专业基础</span>
 
 ## 历年真题、参考答案与考纲资料
 
