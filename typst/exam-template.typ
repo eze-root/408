@@ -60,7 +60,7 @@
   align(center)[
     #text(font: sans, size: 16pt, weight: "bold")[#paper.year 年全国硕士研究生招生考试]
     #v(5mm)
-    #text(font: sans, size: 18pt, weight: "bold")[计算机学科专业基础综合]
+    #text(font: sans, size: 18pt, weight: "bold")[#(if int(paper.year) >= 2022 [计算机学科专业基础] else [计算机学科专业基础综合])]
     #v(4mm)
     #if answers {
       text(size: 12pt)[参考答案与解析]

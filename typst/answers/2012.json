@@ -2,7 +2,7 @@
   "year": "2012",
   "source_url": "https://zhenti.beokayy.club/paper/2012",
   "source_sha256": "59c67d6ee4bd933165bc4129d2b064a785383c7a45a1ba225f622260cd6d8923",
-  "paper_sha256": "693d5bc9afb6f63215cdfa74f2c8295320e7f18ae6993e42c4c89dcab03cf6c0",
+  "paper_sha256": "a2b6913888f4366b11f9d2ee1b29cd7fcad4ff80963db954d7a6c1916f16e63d",
   "choice_explanations": "answers/choices/2012.md",
   "answers": [
     {
@@ -2427,17 +2427,13 @@
                       "children": [
                         {
                           "kind": "math",
-                          "value": "2^{26}"
-                        },
-                        {
-                          "kind": "text",
-                          "value": " 字节 + 84 KB"
+                          "value": "(2^{16}-1+84)\\times 1\\text{ KB}"
                         }
                       ]
                     },
                     {
                       "kind": "text",
-                      "value": "（或 67194880 字节）。"
+                      "value": "（即 65619 KB = 67193856 字节；若 2 B 块数按加 1 偏移编码表示 1～65536 块，则为 65620 KB = 67194880 字节）。"
                     }
                   ]
                 },
@@ -2497,11 +2493,11 @@
                     },
                     {
                       "kind": "math",
-                      "value": "2^{32}"
+                      "value": "2^{32}-1"
                     },
                     {
                       "kind": "text",
-                      "value": " 个磁盘块（4 TB），从而连续部分能覆盖整个文件系统容量，使单个文件长度达到最大值 4 TB。"
+                      "value": " 个连续磁盘块，剩余 1 块可通过直接索引表项覆盖，从而使单个文件长度达到整个文件系统的最大值 4 TB。"
                     }
                   ]
                 }

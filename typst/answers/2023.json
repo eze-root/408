@@ -2,7 +2,7 @@
   "year": "2023",
   "source_url": "https://zhenti.beokayy.club/paper/2023",
   "source_sha256": "cd356668afdbe8757ebd9acb68b476f7cf384b0fe706dadaaad31f3880924fcd",
-  "paper_sha256": "270ac537bcbbf075ec9df3cfa97ef6a13d42af1bf7a651e9d8cd468aa851aa67",
+  "paper_sha256": "535bd1d4255f7de4993e5322c01e0fbc471c0ff4cad776425bc0a0775a4246f7",
   "choice_explanations": "answers/choices/2023.md",
   "answers": [
     {
@@ -913,7 +913,7 @@
                     },
                     {
                       "kind": "code",
-                      "value": "swap key, lock",
+                      "value": "swap(key, lock)",
                       "block": false,
                       "lang": "text"
                     },
@@ -986,7 +986,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "value": "4）键盘中断处理程序执行时，进程 P 处于阻塞状态；CPU 处于内核态。"
+                      "value": "4）键盘中断处理程序执行期间（在执行步骤①将进程 P 唤醒并插入就绪队列之前），进程 P 处于阻塞状态；唤醒后转为就绪状态；执行中断处理程序时 CPU 处于内核态。"
                     }
                   ]
                 }

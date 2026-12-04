@@ -2,7 +2,7 @@
   "year": "2016",
   "source_url": "https://zhenti.beokayy.club/paper/2016",
   "source_sha256": "05968f0d4a926f6b63188d51f6a50ca7f6b41237a1a79046464d88aa7dd614e6",
-  "paper_sha256": "bf43983111dc4b1319ff4085aabe6909e138fafe6133ff25a7b211774b8ba33c",
+  "paper_sha256": "f4198586854b713794c20b0f7bc730da8f9666d38a56ef95e486858e82369623",
   "choice_explanations": "answers/choices/2016.md",
   "answers": [
     {
@@ -583,7 +583,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "value": "(1) 两个目录文件的内容如下图所示："
+                      "value": "(1) 两个目录文件的内容如下表所示："
                     }
                   ]
                 }

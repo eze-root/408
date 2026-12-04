@@ -2,7 +2,7 @@
   "year": "2017",
   "source_url": "https://zhenti.beokayy.club/paper/2017",
   "source_sha256": "8d316387998de66c46697d45aa864dbee92713da2186750801ee5ecd825140a0",
-  "paper_sha256": "b243f2403f8789b499362985b78706f7a4c48bd87efc405eee215c77982df758",
+  "paper_sha256": "61c7219d861d80bb7d7d43a4c3bfdaa1fd688118fd31e6208388e08c0ee82a55",
   "choice_explanations": "answers/choices/2017.md",
   "answers": [
     {
@@ -911,7 +911,7 @@
                     },
                     {
                       "kind": "text",
-                      "value": "(3) 进程P的状态变化为：执行态→阻塞态→就绪态→运行态；CPU会从用户态进入内核态。"
+                      "value": "(3) 进程 P 的状态变化为：运行态→阻塞态→就绪态→运行态；CPU 会从用户态进入内核态。"
                     }
                   ]
                 }

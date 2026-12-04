@@ -2,7 +2,7 @@
   "year": "2020",
   "source_url": "https://zhenti.beokayy.club/paper/2020",
   "source_sha256": "b98d684b81f9ca5b5f95d48877225f95562fa468c8a3bc936dcf2d9dae510544",
-  "paper_sha256": "7823892286e4f43f658e4220685477abd8ddac7fff5f635d40cdaeb35e61c088",
+  "paper_sha256": "6bb5b47127c4f25182650e270585f8eba6c3ab3eee268e3ac19f0b57c6793188",
   "choice_explanations": "answers/choices/2020.md",
   "answers": [
     {
@@ -570,7 +570,7 @@
                     },
                     {
                       "kind": "text",
-                      "value": " 位；8 路组相联需要 3 位 LRU 信息；指令 Cache 只读，不需维护表示写脏状态的修改位。"
+                      "value": " 位；8 路组相联需要 3 位 LRU 信息；由于指令 Cache 与数据 Cache 均采用直写（Write-Through）策略（写操作同步更新主存，且指令 Cache 只读），两者均不需要维护表示写脏状态的修改位（脏位）。"
                     }
                   ]
                 }

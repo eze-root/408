@@ -2,7 +2,7 @@
   "year": "2019",
   "source_url": "https://zhenti.beokayy.club/paper/2019",
   "source_sha256": "26ed4e70e17b2872da5e2ae4bd3c9d10ca18883d3ebd546a23887be65ea8d108",
-  "paper_sha256": "595afb93c0d09c935053e7078b9f585476daddcc8562e4d49a53310b12d58c5d",
+  "paper_sha256": "4ccf96ae4718e90fb1276bfb01e7888cd1b9cb94c9417eb12cbde2f292fa844b",
   "choice_explanations": "answers/choices/2019.md",
   "answers": [
     {
@@ -616,15 +616,15 @@
                     },
                     {
                       "kind": "text",
-                      "value": " 个簇。第 100530 簇对应的簇号为 100529，而 "
+                      "value": " 个簇。按 0 起始编号（与第（2）问及官方参考答案一致），簇号 100530 满足 "
                     },
                     {
                       "kind": "math",
-                      "value": "100529=100\\times 1000+5\\times 100+29"
+                      "value": "100530=100\\times 1000+5\\times 100+30"
                     },
                     {
                       "kind": "text",
-                      "value": "，因此它位于 100 号柱面、5 号磁头所在的磁道，占用 58、59 号扇区；首扇区的物理地址为（100，5，58）。簇号到磁盘物理地址的转换由磁盘驱动程序完成。"
+                      "value": "，因此它位于 100 号柱面、5 号磁头（磁道），占用 60、61 号扇区，首扇区物理地址为（100，5，60）（若按 1 起始理解为簇号 100529，则对应 58、59 号扇区）。簇号到磁盘物理地址的转换由磁盘驱动程序完成。"
                     }
                   ]
                 }

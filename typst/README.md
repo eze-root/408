@@ -45,7 +45,7 @@ uv run python scripts/ocr_papers.py --endpoint "$OCR_ENDPOINT" --years 2022
 
 ## 答案维护
 
-日常修改编辑 `answers/YYYY.json`、`answers/choices/YYYY.md`，或被引用的 `answers/corrections/`。代码块可以包含空行；导入器保留段落、分数式、上下标、矩阵、表格与代码缩进。所有 47 题必须有解析，答案表须与已核对的 40 个答案字母一致。修改题面后先重新核对答案及选项，再更新配套校验值。
+日常修改编辑 `answers/YYYY.json`、`answers/choices/YYYY.md`，或被引用的 `answers/corrections/`。代码块可以包含空行；导入器保留段落、分数式、上下标、矩阵、表格与代码缩进。2009—2024 年结构化答案（`answers/YYYY.json` + `answers/choices/YYYY.md`）要求全部 47 题均含解析且答案表与已核对的 40 个答案字母一致；2025、2026 年 Markdown 答案（`answers/YYYY.md`）要求全部 40 个单选答案字母与 7 道综合题完整解答，单选题解析正文可选填。修改题面后先重新核对答案及选项，再更新配套校验值。
 
 `import_typed_answers.py` 是显式的离线初次导入工具，读取缓存题库，拒绝覆盖已维护的年度 JSON。日常构建不调用导入器、OCR 或远程资料服务。旧扫描排版记录归档在 `archive/scan-edition-2026-10-29/`，原 PDF 与页图仅留在忽略的 `resources/`。
 
