@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>408 真题课堂放映室 · 操作系统 4:3 PPT</title>
+  <meta name="description" content="计算机考研 408 历年真题 4:3 课堂放映版：大字号题目页与解析页交替放映，当前收录 2009—2026 年操作系统全部 216 题。">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top classroom control bar (outside the 4:3 canvas) -->
+    <header class="topbar" id="topbar" aria-label="放映控制栏">
+      <div class="topbar-left">
+        <a class="brand-link" href="../" title="返回 408 资料站首页">
+          <img src="assets/brand/favicon.svg" alt="" width="22" height="22">
+          <span>408 资料站</span>
+        </a>
+        <span class="topbar-sep" aria-hidden="true">/</span>
+        <div class="subject-pill" id="subject-pill" title="当前科目">
+          <span class="dot"></span>
+          <span id="subject-label">操作系统 · 4:3 课堂版</span>
+        </div>
+      </div>
+
+      <div class="topbar-filters" role="group" aria-label="题目筛选">
+        <label class="filter-field">
+          <span class="sr-only">按专题筛选</span>
+          <select id="filter-topic" title="按专题筛选"></select>
+        </label>
+        <label class="filter-field">
+          <span class="sr-only">按题型筛选</span>
+          <select id="filter-type" title="按题型筛选">
+            <option value="all">全部题型</option>
+            <option value="choice">仅单选题</option>
+            <option value="essay">仅综合应用题</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span class="sr-only">按年份筛选</span>
+          <select id="filter-year" title="按年份筛选"></select>
+        </label>
+        <label class="filter-field">
+          <span class="sr-only">排序方式</span>
+          <select id="filter-order" title="排序方式">
+            <option value="year-desc">最新年份优先</option>
+            <option value="year-asc">由旧到新</option>
+            <option value="topic">按专题顺序</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="tool-btn" id="btn-drawer" title="题目目录与搜索 (G)">
+          <span class="btn-icon" aria-hidden="true">☰</span>
+          <span class="btn-text">目录</span>
+        </button>
+        <div class="font-controls" role="group" aria-label="字号调节">
+          <button type="button" class="tool-btn icon-only" id="btn-font-down" title="缩小字号 (-)">A-</button>
+          <button type="button" class="tool-btn icon-only" id="btn-font-reset" title="重置字号 (0)">字</button>
+          <button type="button" class="tool-btn icon-only" id="btn-font-up" title="放大字号 (+)">A+</button>
+        </div>
+        <button type="button" class="tool-btn" id="btn-theme" title="切换白板/暖纸/黑板主题 (T)">
+          <span id="theme-label">白板</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-hud" title="隐藏/显示控制栏 (H)">纯净</button>
+        <button type="button" class="tool-btn primary" id="btn-fullscreen" title="全屏放映 (F)">全屏</button>
+        <button type="button" class="tool-btn icon-only" id="btn-help" title="快捷键说明 (?)">?</button>
+      </div>
+    </header>
+
+    <!-- Main 4:3 Projection Viewport -->
+    <main class="stage-viewport" id="stage-viewport" tabindex="0" aria-label="4:3 幻灯片放映区">
+      <div class="stage-scaler" id="stage-scaler">
+        <article class="slide-canvas" id="slide-canvas" data-side="question" aria-live="polite">
+          <!-- Slide Header -->
+          <header class="slide-header">
+            <div class="slide-header-left">
+              <span class="badge badge-year" id="slide-year-num">2026 · 第 23 题</span>
+              <span class="badge badge-type" id="slide-type">单选题 · 2 分</span>
+              <span class="badge badge-topic" id="slide-topic">OS-1 · 概述与环境</span>
+            </div>
+            <div class="slide-header-right">
+              <span class="side-pill" id="slide-side-pill">题目页</span>
+            </div>
+          </header>
+
+          <!-- Slide Content Body -->
+          <section class="slide-body" id="slide-body">
+            <div class="slide-loading">正在加载操作系统历年真题…</div>
+          </section>
+
+          <!-- Scroll indicator shown only when ultra-long essay overflows -->
+          <div class="overflow-hint" id="overflow-hint" hidden>
+            ↓ 本页内容较长，可按 ↑ / ↓ 键或滚轮滚动阅读
+          </div>
+
+          <!-- Slide Footer -->
+          <footer class="slide-footer">
+            <div class="slide-footer-left">
+              <span class="footer-deck-title">408 操作系统真题</span>
+              <span class="footer-hint" id="slide-footer-hint">按 → / 空格 翻到解析页</span>
+            </div>
+            <div class="slide-footer-right">
+              <span class="footer-counter" id="slide-counter">1 / 432</span>
+            </div>
+            <div class="slide-progress-track" aria-hidden="true">
+              <div class="slide-progress-fill" id="slide-progress-fill"></div>
+            </div>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Subtle hover arrows on stage edges -->
+      <button type="button" class="edge-nav edge-prev" id="edge-prev" aria-label="上一页" title="上一页 (←)">‹</button>
+      <button type="button" class="edge-nav edge-next" id="edge-next" aria-label="下一页" title="下一页 (→ / 空格)">›</button>
+
+      <!-- Floating restore bar in HUD-hidden mode -->
+      <button type="button" class="hud-restore" id="hud-restore" hidden title="显示控制栏 (H)">显示控制栏 (H)</button>
+    </main>
+
+    <!-- Compact bottom navigation dock -->
+    <footer class="bottombar" id="bottombar" aria-label="幻灯片翻页栏">
+      <div class="bottombar-left">
+        <span class="stat-summary" id="stat-summary">共 216 题 · 432 页</span>
+      </div>
+      <div class="bottombar-center">
+        <button type="button" class="nav-btn" id="btn-prev-q" title="上一题 (Shift+←)">⏮ 上一题</button>
+        <button type="button" class="nav-btn" id="btn-prev" title="上一页 (←)">◀ 上一页</button>
+        <button type="button" class="nav-btn toggle-side" id="btn-toggle-side" title="切换题目页/解析页 (Enter)">切换解析页</button>
+        <button type="button" class="nav-btn primary" id="btn-next" title="下一页 (→ / 空格)">下一页 ▶</button>
+        <button type="button" class="nav-btn" id="btn-next-q" title="下一题 (Shift+→)">下一题 ⏭</button>
+      </div>
+      <div class="bottombar-right">
+        <span class="slide-pos" id="bottom-pos">第 1 / 216 题 · 题目页</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide Directory & Search Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="题目目录与搜索" hidden>
+    <div class="drawer-header">
+      <div>
+        <h2>操作系统真题目录</h2>
+        <p class="drawer-sub" id="drawer-sub">2009—2026 · 216 题</p>
+      </div>
+      <button type="button" class="tool-btn icon-only" id="btn-drawer-close" aria-label="关闭目录">✕</button>
+    </div>
+    <div class="drawer-search-wrap">
+      <input type="search" id="drawer-search" placeholder="搜索年份、题号或关键词（如 2024 45 / 信号量 / TLB）" autocomplete="off">
+    </div>
+    <div class="drawer-subjects" id="drawer-subjects" aria-label="科目列表"></div>
+    <div class="drawer-list" id="drawer-list" role="list"></div>
+  </aside>
+
+  <!-- Image Lightbox for zooming diagrams -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="放大查看配图">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭放大图">✕</button>
+    <img id="lightbox-img" src="" alt="放大后的题目配图">
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop" id="help-modal" hidden role="dialog" aria-modal="true" aria-label="课堂放映快捷键">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>课堂放映快捷键</h3>
+        <button type="button" class="tool-btn icon-only" id="btn-help-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="shortcut-grid">
+        <div><kbd>→</kbd> / <kbd>Space</kbd> / <kbd>PgDn</kbd></div><div>下一页（题目 → 解析 → 下一题）</div>
+        <div><kbd>←</kbd> / <kbd>PgUp</kbd></div><div>上一页</div>
+        <div><kbd>Shift</kbd> + <kbd>→</kbd> / <kbd>←</kbd></div><div>直接跳到下一题 / 上一题</div>
+        <div><kbd>Enter</kbd></div><div>在当前题的「题目页」与「解析页」间切换</div>
+        <div><kbd>↑</kbd> / <kbd>↓</kbd></div><div>长综合题页内平滑滚动</div>
+        <div><kbd>F</kbd></div><div>进入 / 退出全屏放映</div>
+        <div><kbd>G</kbd></div><div>打开 / 关闭题目目录与搜索</div>
+        <div><kbd>T</kbd></div><div>切换 白板 / 暖纸 / 黑板 主题</div>
+        <div><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></div><div>放大 / 缩小 / 重置课堂字号</div>
+        <div><kbd>H</kbd></div><div>隐藏 / 显示上下控制栏（纯净 4:3）</div>
+        <div><kbd>Esc</kbd></div><div>关闭弹窗、目录或放大配图</div>
+      </div>
+      <p class="modal-tip">提示：支持常见无线翻页笔（PgUp / PgDn / 方向键）以及点击配图全屏放大。</p>
+    </div>
+  </div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

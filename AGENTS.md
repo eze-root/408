@@ -14,6 +14,7 @@
 - `source/resources/`：考纲转录、书目核对与真题来源说明；
 - `source/_static/imgs/`：页面图片；
 - `source/_static/files/`：可下载附件；
+- `slides/`：独立的 4:3 课堂真题放映网页应用源码（HTML/CSS/JS 与专题映射，不混入 `source/` 文档目录），构建时由 `scripts/build_slides.py` 基于 `typst/papers/` 与 `typst/answers/` 生成静态数据与本地 KaTeX 资源并输出至 `build/dirhtml/slides/`，随 GitHub Pages 一并发布；
 - `docs/plans/`：站点建设或大型改版计划。
 
 每篇 `source/**/*.md` 页面按以下顺序组织：frontmatter、同名一级标题、`article-info`、正文。frontmatter 至少包含 `title`、`date`、`author` 和 `tags`；展示的作者与日期必须一致。

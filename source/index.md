@@ -1,6 +1,6 @@
 ---
 title: "计算机考研 408 资料站"
-date: 2026-10-29
+date: 2026-12-30
 author: "eze-root"
 tags: [408, 首页, 考研]
 ---
@@ -9,7 +9,7 @@ tags: [408, 首页, 考研]
 
 ```{article-info}
 :author: eze-root updated on
-:date: 2026-10-29
+:date: 2026-12-30
 :class-container: sd-p-2 sd-outline-muted sd-rounded-1
 ```
 
@@ -22,7 +22,7 @@ tags: [408, 首页, 考研]
 收录 2009—2026 年共 18 套全国统考 408 试卷、配套答案与解析、模拟答题纸（共 54 份 A4 排版 PDF），以及四科考纲目录、章节提纲与历年综合应用题专题索引。
 
 :::{div} hero-actions
-[历年真题与答案下载](assignments/index){.hero-button .primary} [综合应用题索引](labs/index){.hero-button} [考纲与资料总览](resources/index){.hero-button}
+[历年真题与答案下载](assignments/index){.hero-button .primary} <a class="hero-button" href="slides/">操作系统 4:3 课堂放映</a> [综合应用题索引](labs/index){.hero-button} [考纲与资料总览](resources/index){.hero-button}
 :::
 
 :::{div} hero-stats
@@ -36,6 +36,7 @@ tags: [408, 首页, 考研]
 
 | 栏目 | 收录内容 | 入口 |
 | --- | --- | --- |
+| 4:3 课堂放映室（PPT 版） | 面向教室投影的大字号 4:3 幻灯片网页应用，题目页与解析页交替放映；当前优先收录 2009—2026 年操作系统全部 216 题（432 页） | <a href="slides/">进入 4:3 放映室 →</a> |
 | 历年真题与套卷 | 2009—2026 年试题册、参考答案与解析、8 页 A4 答题纸，支持单份 PDF 与整包 ZIP 下载 | {doc}`/assignments/index` |
 | 真题与解析校订记录 | 历年题面符号、选项、分值核对结果，以及选择题与综合题解析勘误 | {doc}`/assignments/paper-review` |
 | 题型分布与综合题索引 | 试卷分值结构、题号分布，以及 2009—2026 年共 126 道综合应用题按科目与考点检索表 | {doc}`/labs/index` |

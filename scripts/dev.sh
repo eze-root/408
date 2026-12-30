@@ -14,6 +14,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 bash scripts/build-papers.sh
+uv run python scripts/build_slides.py --out build/dirhtml/slides
 npm run dev:css &
 CSS_PID=$!
 
