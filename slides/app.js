@@ -241,21 +241,49 @@ function renderMathIn(container) {
 
 function autoFitSlideBody() {
   const body = els.body;
-  // Reset scroll & start from spacious classroom scale
   body.scrollTop = 0;
   els.overflowHint.hidden = true;
 
-  const scales = [1.08, 1.0, 0.94, 0.88, 0.82, 0.76, 0.7, 0.65];
+  const splitRoot = body.querySelector(".answer-split");
+  if (splitRoot) {
+    const qCol = splitRoot.querySelector(".split-question-col");
+    const aCol = splitRoot.querySelector(".split-answer-col");
+    if (qCol) qCol.scrollTop = 0;
+    if (aCol) aCol.scrollTop = 0;
+
+    const splitScales = [0.86, 0.82, 0.78, 0.74, 0.7, 0.66];
+    let chosen = splitScales[splitScales.length - 1];
+    for (const s of splitScales) {
+      document.documentElement.style.setProperty("--slide-font-scale", String(s));
+      const qFits = !qCol || qCol.scrollHeight <= qCol.clientHeight + 4;
+      const aFits = !aCol || aCol.scrollHeight <= aCol.clientHeight + 4;
+      if (qFits && aFits) {
+        chosen = s;
+        break;
+      }
+    }
+    document.documentElement.style.setProperty("--slide-font-scale", String(chosen));
+    const qOver = qCol && qCol.scrollHeight > qCol.clientHeight + 8;
+    const aOver = aCol && aCol.scrollHeight > aCol.clientHeight + 8;
+    els.overflowHint.textContent = "↓ 栏内内容较长，可按 ↑ / ↓ 滚动解析（或鼠标滚轮分别滚动左右两栏）";
+    els.overflowHint.hidden = !(qOver || aOver);
+    return;
+  }
+
+  const isAnswer = els.canvas.dataset.side === "answer";
+  const scales = isAnswer
+    ? [0.96, 0.9, 0.84, 0.78, 0.73, 0.68, 0.64]
+    : [1.08, 1.0, 0.94, 0.88, 0.82, 0.76, 0.7, 0.65];
   let chosen = scales[scales.length - 1];
   for (const s of scales) {
     document.documentElement.style.setProperty("--slide-font-scale", String(s));
-    // Measure at logical 1280x960 dimensions (scrollHeight/clientHeight ignore CSS transform scale)
     if (body.scrollHeight <= body.clientHeight + 4) {
       chosen = s;
       break;
     }
   }
   document.documentElement.style.setProperty("--slide-font-scale", String(chosen));
+  els.overflowHint.textContent = "↓ 本页内容较长，可按 ↑ / ↓ 键或滚轮滚动阅读";
   els.overflowHint.hidden = body.scrollHeight <= body.clientHeight + 8;
 }
 
@@ -310,27 +338,54 @@ function renderSlide() {
         .join("");
       optionsHtml = `<div class="options-grid${colClass}">${cards}</div>`;
     }
+    els.body.classList.remove("split-mode");
     els.body.innerHTML = `<div class="slide-stem">${q.stemHtml}</div>${optionsHtml}`;
     els.footerHint.textContent = "按 → / 空格 翻到解析页";
     els.btnToggleSide.textContent = "查看解析页";
   } else {
-    let headerBanner = "";
     if (q.type === "choice" && q.choice) {
-      const chosenOpt = q.options.find((o) => o.label === q.choice);
-      const echo = chosenOpt ? `<div class="answer-option-echo">${chosenOpt.html}</div>` : "";
-      headerBanner = `
-        <div class="answer-banner">
-          <div class="answer-letter-box">答案：${q.choice}</div>
-          ${echo}
+      els.body.classList.remove("split-mode");
+      const colClass = q.optionColumns === 2 ? " cols-2" : "";
+      const recapOptions = q.options
+        .map((opt) => {
+          const isCorrect = opt.label === q.choice;
+          return `<div class="recap-option${isCorrect ? " is-correct" : ""}">
+            <span class="recap-badge">${opt.label}</span>
+            <div class="recap-option-content">${opt.html}</div>
+          </div>`;
+        })
+        .join("");
+      els.body.innerHTML = `
+        <div class="question-recap">
+          <div class="recap-label">原题回顾</div>
+          <div class="recap-stem">${q.stemHtml}</div>
+          <div class="recap-options${colClass}">${recapOptions}</div>
         </div>
-        <div class="answer-section-label">解析说明</div>
+        <div class="answer-panel">
+          <div class="answer-panel-head">
+            <span class="answer-letter-box">正确答案：${q.choice}</span>
+            <span class="answer-section-label">解析说明</span>
+          </div>
+          <div class="answer-prose">${q.answerHtml}</div>
+        </div>
       `;
     } else {
-      headerBanner = `<div class="answer-section-label">参考答案与详细解析</div>`;
+      els.body.classList.add("split-mode");
+      els.body.innerHTML = `
+        <div class="answer-split">
+          <div class="split-col split-question-col">
+            <div class="split-col-label question-label">原题</div>
+            <div class="slide-stem">${q.stemHtml}</div>
+          </div>
+          <div class="split-col split-answer-col">
+            <div class="split-col-label answer-label">参考答案与详细解析</div>
+            <div class="answer-prose">${q.answerHtml}</div>
+          </div>
+        </div>
+      `;
     }
-    els.body.innerHTML = `${headerBanner}<div class="answer-prose">${q.answerHtml}</div>`;
     els.footerHint.textContent =
-      state.slideIndex < totalSlides - 1 ? "按 → / 空格 进入下一题 · ← 回看题干" : "已是最后一页 · ← 回看题干";
+      state.slideIndex < totalSlides - 1 ? "按 → / 空格 进入下一题 · ← 回看原题放大页" : "已是最后一页 · ← 回看原题放大页";
     els.btnToggleSide.textContent = "返回题目页";
   }
 
@@ -624,10 +679,18 @@ function bindEvents() {
       toggleSide();
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
-      els.body.scrollBy({ top: 180, behavior: "smooth" });
+      const target =
+        (e.shiftKey
+          ? els.body.querySelector(".split-question-col")
+          : els.body.querySelector(".split-answer-col")) || els.body;
+      target.scrollBy({ top: 180, behavior: "smooth" });
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      els.body.scrollBy({ top: -180, behavior: "smooth" });
+      const target =
+        (e.shiftKey
+          ? els.body.querySelector(".split-question-col")
+          : els.body.querySelector(".split-answer-col")) || els.body;
+      target.scrollBy({ top: -180, behavior: "smooth" });
     } else if (e.key === "f" || e.key === "F") {
       e.preventDefault();
       toggleFullscreen();

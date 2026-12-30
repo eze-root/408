@@ -594,16 +594,124 @@ html[data-theme="dark"] .badge-year {
   margin-bottom: 0;
 }
 
-/* Answer Hero Banner on Explanation Slides */
-.answer-banner {
+/* Question Recap + Explanation Layout on Choice Answer Slides */
+.question-recap {
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--slide-soft);
+  border: 1.5px solid var(--slide-border);
+  border-left: 6px solid var(--slide-accent);
+  font-size: 0.84em;
+  line-height: 1.52;
+}
+
+.recap-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: var(--slide-accent-soft);
+  color: var(--slide-accent);
+}
+
+.recap-stem > *:first-child {
+  margin-top: 0;
+}
+
+.recap-stem > *:last-child {
+  margin-bottom: 0;
+}
+
+.recap-stem .slide-figure {
+  max-height: 130px;
+  padding: 6px;
+  margin: 0.35em auto;
+}
+
+.recap-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.recap-options.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.recap-option {
   display: flex;
   align-items: flex-start;
-  gap: 20px;
-  padding: 20px 26px;
-  margin-bottom: 24px;
-  border-radius: 14px;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--slide-bg);
+  border: 1.5px solid var(--slide-border);
+  color: var(--slide-muted);
+}
+
+.recap-option.is-correct {
   background: var(--slide-answer-soft);
-  border: 2.5px solid var(--slide-answer);
+  border-color: var(--slide-answer);
+  color: var(--slide-fg);
+  font-weight: 700;
+}
+
+.recap-badge {
+  flex: 0 0 auto;
+  width: 1.38em;
+  height: 1.38em;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88em;
+  font-weight: 800;
+  border: 1.8px solid var(--slide-border);
+  color: var(--slide-muted);
+  margin-top: 0.08em;
+}
+
+.recap-option.is-correct .recap-badge {
+  background: var(--slide-answer);
+  border-color: var(--slide-answer);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .recap-option.is-correct .recap-badge {
+  color: #062112;
+}
+
+.recap-option-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.recap-option-content > p:first-child {
+  margin-top: 0;
+}
+
+.recap-option-content > p:last-child {
+  margin-bottom: 0;
+}
+
+.answer-panel {
+  padding: 18px 24px 20px;
+  border-radius: 12px;
+  background: var(--slide-answer-soft);
+  border: 2px solid var(--slide-answer);
+}
+
+.answer-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
 }
 
 .answer-letter-box {
@@ -611,12 +719,12 @@ html[data-theme="dark"] .badge-year {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 20px;
-  border-radius: 10px;
+  padding: 4px 16px;
+  border-radius: 8px;
   background: var(--slide-answer);
   color: #ffffff;
   font-weight: 800;
-  font-size: 1em;
+  font-size: 0.92em;
   line-height: 1.3;
   white-space: nowrap;
 }
@@ -625,44 +733,97 @@ html[data-theme="dark"] .answer-letter-box {
   color: #062112;
 }
 
-.answer-option-echo {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-weight: 600;
-  color: var(--slide-fg);
-  padding-top: 3px;
-}
-
-.answer-option-echo > p:first-child {
-  margin-top: 0;
-}
-
-.answer-option-echo > p:last-child {
-  margin-bottom: 0;
-}
-
 .answer-section-label {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
   font-size: 0.84em;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--slide-answer);
-  text-transform: uppercase;
-}
-
-.answer-section-label::before {
-  content: "";
-  width: 6px;
-  height: 1.05em;
-  border-radius: 3px;
-  background: var(--slide-answer);
 }
 
 .answer-prose {
-  font-size: 1em;
+  font-size: 0.96em;
+}
+
+/* Two-Column Split Layout on Essay Answer Slides (Left: Question, Right: Solution) */
+.slide-body.split-mode {
+  padding: 20px 36px 18px;
+  overflow: hidden;
+  display: flex;
+}
+
+.answer-split {
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.split-col {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 18px 22px;
+  border-radius: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--slide-border) transparent;
+}
+
+.split-question-col {
+  background: var(--slide-soft);
+  border: 1.5px solid var(--slide-border);
+  border-top: 5px solid var(--slide-accent);
+  font-size: 0.92em;
+  line-height: 1.54;
+}
+
+.split-answer-col {
+  background: var(--slide-bg);
+  border: 2px solid var(--slide-answer);
+  border-top: 5px solid var(--slide-answer);
+  font-size: 0.96em;
+  line-height: 1.56;
+}
+
+.split-col-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.split-col-label.question-label {
+  background: var(--slide-accent-soft);
+  color: var(--slide-accent);
+}
+
+.split-col-label.answer-label {
+  background: var(--slide-answer-soft);
+  color: var(--slide-answer);
+}
+
+.split-col .slide-figure {
+  max-height: 200px;
+  padding: 6px;
+}
+
+.split-col table {
+  font-size: 0.82em;
+}
+
+.split-col pre {
+  padding: 0.55em 0.75em;
+  font-size: 0.92em;
 }
 
 /* Overflow Hint */
